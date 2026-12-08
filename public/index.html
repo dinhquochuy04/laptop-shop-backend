@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LapNest - Laptop chính hãng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="dau-trang">
+    <div class="khung dau-trang__noi-dung">
+      <a href="/" class="logo"><span class="logo__dau">L</span>LapNest</a>
+      <form id="form-tim" class="tim-kiem">
+        <input type="search" id="o-tim" placeholder="Tìm laptop theo tên...">
+        <button type="submit">Tìm</button>
+      </form>
+      <div id="khu-tai-khoan"></div>
+    </div>
+  </header>
+
+  <section class="khung gioi-thieu">
+    <h1>Chọn laptop đúng cấu hình bạn cần</h1>
+    <p>Lọc theo CPU, card đồ họa, RAM, ổ cứng và màn hình để tìm máy phù hợp.</p>
+    <div id="chip-danh-muc" class="chip-hang"></div>
+  </section>
+
+  <main class="khung bo-cuc">
+    <aside class="bo-loc" id="bo-loc">
+      <div class="bo-loc__dau">
+        <h2>Bộ lọc</h2>
+        <button type="button" class="nut-chu" data-hanh-dong="xoa-loc">Xóa lọc</button>
+      </div>
+
+      <label>Thương hiệu
+        <select id="loc-thuong-hieu"></select>
+      </label>
+      <label>Bộ vi xử lý (CPU)
+        <select id="loc-cpu"></select>
+      </label>
+      <label>Card đồ họa (GPU)
+        <select id="loc-gpu"></select>
+      </label>
+      <label>RAM
+        <select id="loc-ram">
+          <option value="">Tất cả</option>
+          <option value="8">8 GB</option>
+          <option value="16">16 GB</option>
+          <option value="32">32 GB</option>
+        </select>
+      </label>
+      <label>Ổ cứng SSD
+        <select id="loc-ssd">
+          <option value="">Tất cả</option>
+          <option value="256">256 GB</option>
+          <option value="512">512 GB</option>
+          <option value="1024">1 TB</option>
+          <option value="2048">2 TB</option>
+        </select>
+      </label>
+      <label>Kích thước màn hình
+        <select id="loc-man-hinh">
+          <option value="">Tất cả</option>
+          <option value="13.4">13.4 inch</option>
+          <option value="14">14 inch</option>
+          <option value="14.5">14.5 inch</option>
+          <option value="15.6">15.6 inch</option>
+          <option value="16">16 inch</option>
+          <option value="16.1">16.1 inch</option>
+          <option value="17">17 inch</option>
+        </select>
+      </label>
+      <label>Khoảng giá
+        <select id="loc-gia">
+          <option value="">Tất cả</option>
+          <option value="0-15000000">Dưới 15 triệu</option>
+          <option value="15000000-25000000">15 - 25 triệu</option>
+          <option value="25000000-40000000">25 - 40 triệu</option>
+          <option value="40000000-">Trên 40 triệu</option>
+        </select>
+      </label>
+      <label class="o-tick">
+        <input type="checkbox" id="loc-con-hang"> Chỉ hiện máy còn hàng
+      </label>
+    </aside>
+
+    <section class="khu-san-pham">
+      <div class="thanh-tren">
+        <span id="dem-ket-qua">Đang tải...</span>
+        <select id="sap-xep">
+          <option value="">Mặc định</option>
+          <option value="gia">Giá tăng dần</option>
+          <option value="-gia">Giá giảm dần</option>
+          <option value="ten">Tên A - Z</option>
+          <option value="-ram_gb">RAM cao nhất</option>
+        </select>
+      </div>
+      <div id="luoi" class="luoi"></div>
+      <nav id="phan-trang" class="phan-trang"></nav>
+    </section>
+  </main>
+
+  <footer class="chan-trang">
+    <div class="khung">LapNest - Đồ án môn Back-End Node.js</div>
+  </footer>
+
+  <dialog id="hop-chi-tiet"></dialog>
+
+  <dialog id="hop-dang-nhap">
+    <div class="hop__noidung hop--nho">
+      <button class="hop__dong" data-hanh-dong="dong">✕</button>
+      <div class="tab">
+        <button type="button" class="tab__nut tab__nut--bat" data-hanh-dong="chuyen-tab" data-tab="dang-nhap">Đăng nhập</button>
+        <button type="button" class="tab__nut" data-hanh-dong="chuyen-tab" data-tab="dang-ky">Đăng ký</button>
+      </div>
+
+      <form id="form-dang-nhap" class="form">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="mat_khau" placeholder="Mật khẩu" required>
+        <button type="submit" class="nut-chinh">Đăng nhập</button>
+      </form>
+
+      <form id="form-dang-ky" class="form" hidden>
+        <input type="text" name="ho_ten" placeholder="Họ và tên" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="mat_khau" placeholder="Mật khẩu (từ 6 ký tự)" required>
+        <button type="submit" class="nut-chinh">Tạo tài khoản</button>
+      </form>
+
+      <p id="loi-dang-nhap" class="loi"></p>
+    </div>
+  </dialog>
+
+  <div id="thong-bao" class="thong-bao"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
