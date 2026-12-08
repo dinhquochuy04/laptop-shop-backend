@@ -24,6 +24,12 @@ const xuLyLoi = (err, req, res, next) => {
     maTrangThai = 400;
     thongBao = 'Du lieu JSON gui len khong hop le';
   }
+  if (err.name === 'MulterError') {
+    maTrangThai = 400;
+    if (err.code === 'LIMIT_FILE_SIZE') thongBao = 'Anh vuot qua 2MB';
+    else if (err.code === 'LIMIT_UNEXPECTED_FILE') thongBao = 'Toi da 5 anh, key phai la hinh_anh';
+    else thongBao = 'Loi upload: ' + err.message;
+  }
 
   res.status(maTrangThai).json({ success: false, message: thongBao });
 };
