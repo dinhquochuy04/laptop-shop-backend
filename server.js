@@ -14,6 +14,8 @@ const thuongHieuRouter = require('./routes/thuong_hieu_router');
 const boViXuLyRouter = require('./routes/bo_vi_xu_ly_router');
 const cardDoHoaRouter = require('./routes/card_do_hoa_router');
 const sanPhamRouter = require('./routes/san_pham_router');
+const gioHangRouter = require('./routes/gio_hang_router');
+const donHangRouter = require('./routes/don_hang_router');
 
 const app = express();
 
@@ -37,6 +39,8 @@ app.use('/api/thuong-hieu', thuongHieuRouter);
 app.use('/api/bo-vi-xu-ly', boViXuLyRouter);
 app.use('/api/card-do-hoa', cardDoHoaRouter);
 app.use('/api/san-pham', sanPhamRouter);
+app.use('/api/gio-hang', gioHangRouter);
+app.use('/api/don-hang', donHangRouter);
 
 app.use(khongTimThay);
 app.use(xuLyLoi);
